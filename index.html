@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#07040c">
+<title>STREET OF ALMATY</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #07040c; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
+    -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  canvas { display: block; box-shadow: 0 0 60px rgba(255, 60, 120, 0.15); touch-action: none; }
+  #touch { position: fixed; inset: 0; pointer-events: none; display: none; }
+  #touch.on.play { display: block; }
+  #stick { position: absolute; left: calc(3vw + env(safe-area-inset-left)); bottom: 5vh; width: 36vmin; height: 36vmin; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.04), rgba(255,255,255,.1)); border: 2px solid rgba(255,255,255,.22); pointer-events: auto; touch-action: none; }
+  #knob { position: absolute; left: 50%; top: 50%; width: 42%; height: 42%; margin: -21% 0 0 -21%; border-radius: 50%; background: rgba(255,200,60,.42); border: 2px solid rgba(255,255,255,.5); }
+  .btn { position: absolute; width: 16vmin; height: 16vmin; border-radius: 50%; pointer-events: auto; touch-action: none; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font: bold 4.2vmin Impact, "Arial Black", sans-serif; color: #fff; background: rgba(0,0,0,.32);
+    border: 2px solid rgba(255,255,255,.4); text-shadow: 0 2px 0 #000; line-height: 1; }
+  .btn small { font: bold 2.3vmin Arial, sans-serif; opacity: .8; margin-top: .4vmin; }
+  .btn.dn { background: rgba(255,200,60,.55); transform: scale(.94); }
+  .btn.sm { width: 11vmin; height: 11vmin; font-size: 3.2vmin; }
+  .btn.atk { width: 20vmin; height: 20vmin; border-color: rgba(255,120,140,.7); }
+  #rotate { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; background: #07040c; color: #ffe14a;
+    font: bold 6vw Impact, "Arial Black", sans-serif; text-align: center; z-index: 10; }
+  #rotate .ph { width: 18vw; height: 30vw; border: 1.2vw solid #ffe14a; border-radius: 3vw; margin-bottom: 6vw; animation: rot 2s ease-in-out infinite; }
+  #rotate p { color: #ddd; font: 4vw Arial, sans-serif; margin: 3vw 8vw 0; }
+  @keyframes rot { 0%, 20% { transform: rotate(0) } 60%, 100% { transform: rotate(-90deg) } }
+  @media (orientation: portrait) and (pointer: coarse) { #rotate { display: flex; } }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="c" width="640" height="360"></canvas></div>
+<div id="touch">
+  <div id="stick"><div id="knob"></div></div>
+  <div class="btn atk" data-a="atk" style="right:calc(19vmin + env(safe-area-inset-right));bottom:4vmin">J<small>УДАР</small></div>
+  <div class="btn" data-a="heavy" style="right:calc(2vmin + env(safe-area-inset-right));bottom:17vmin">K<small>СИЛА</small></div>
+  <div class="btn" data-a="jump" style="right:calc(20vmin + env(safe-area-inset-right));bottom:26vmin">⤒<small>ПРЫЖОК</small></div>
+  <div class="btn" data-a="special" style="right:calc(2vmin + env(safe-area-inset-right));bottom:36vmin">L<small>СПЕЦ</small></div>
+  <div class="btn" data-a="dodge" style="right:calc(40vmin + env(safe-area-inset-right));bottom:4vmin">⇆<small>УКЛОН</small></div>
+  <div class="btn sm" data-a="pick" style="right:calc(38vmin + env(safe-area-inset-right));bottom:23vmin">E<small>ВЗЯТЬ</small></div>
+  <div class="btn sm" data-a="pause" style="left:50%;top:calc(2vmin + env(safe-area-inset-top));margin-left:-5.5vmin">II</div>
+</div>
+<div id="rotate"><div class="ph"></div>ПОВЕРНИ ТЕЛЕФОН<p>STREET OF ALMATY играется в горизонтальном режиме</p></div>
+<script src="js/util.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/rig.js"></script>
+<script src="js/data.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
